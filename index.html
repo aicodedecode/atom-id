@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATom ID — free bulk ID card sheets</title>
+<meta name="description" content="Bulk school or office ID cards straight from a spreadsheet. Print-ready A4 sheets of true ID-1 cards with cut guides. Free, no uploads.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0b0e'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='12' fill='%23e6b450' text-anchor='middle'%3EId%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0b0e;--panel:rgba(255,255,255,.03);--panel2:rgba(255,255,255,.06);--line:rgba(255,255,255,.09);--line2:rgba(230,180,80,.35);--tx:#ece9e2;--mut:#9b968b;--dim:#6d6960;--ac:#e6b450;--acs:rgba(230,180,80,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--tx);font-family:'Space Grotesk',sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.tile{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--acs);border:1px solid rgba(230,180,80,.25);color:var(--ac);font-family:'JetBrains Mono',monospace;font-size:13px}
+.brand{display:flex;gap:10px;align-items:center;font-weight:600}
+.brand small{display:block;color:var(--dim);font-size:10.5px;font-weight:400}
+a{color:inherit;text-decoration:none}
+.hero{padding:44px 0 20px}
+.kick{color:var(--ac);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.6px;text-transform:uppercase}
+h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.02em;margin:10px 0 8px;line-height:1.08}
+.lead{color:var(--mut);max-width:620px;font-size:15px}
+.cols{display:grid;grid-template-columns:380px 1fr;gap:18px;align-items:start}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+label{display:block;font-size:11.5px;color:var(--dim);margin:12px 0 6px;letter-spacing:.3px}
+input,select,textarea{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--tx);padding:10px 12px;font:inherit;font-size:13.5px;outline:none}
+textarea{min-height:110px;font-family:'JetBrains Mono',monospace;font-size:12px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--line2)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ac);color:#161206;border:none;border-radius:11px;padding:11px 18px;font:inherit;font-weight:600;font-size:13.5px;cursor:pointer;width:100%;justify-content:center;margin-top:8px}
+.btn.ghost{background:var(--panel2);color:var(--tx);border:1px solid var(--line)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.check{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mut);margin-top:12px}
+.check input{width:auto}
+.drop{border:1px dashed var(--line);border-radius:12px;padding:14px;text-align:center;color:var(--dim);font-size:12.5px;margin-top:10px;cursor:pointer}
+.drop:hover{border-color:var(--line2);color:var(--mut)}
+.sheets{display:flex;flex-direction:column;gap:16px;align-items:center}
+.sheet canvas{display:block;width:100%;height:auto;border-radius:6px;background:#fff;box-shadow:0 8px 40px rgba(0,0,0,.5)}
+.meta{color:var(--dim);font-size:12px;text-align:center}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:20px 0;color:var(--dim);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+footer a:hover{color:var(--ac)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(16px);background:var(--ac);color:#161206;padding:10px 18px;border-radius:10px;font-size:13px;font-weight:600;opacity:0;transition:.25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media print{body{background:#fff}.noprint,nav,footer,.toast{display:none!important}.cols{display:block}#printzone canvas{page-break-after:always;width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="noprint">
+  <a class="brand" href="/"><span class="tile">Id</span><span>ATom ID<small>powered by profitai.in</small></span></a>
+  <span style="color:var(--dim);font-size:11px;font-family:'JetBrains Mono',monospace">free · no signup</span>
+</nav>
+<div class="hero noprint">
+  <span class="kick">bulk id cards</span>
+  <h1>One spreadsheet in.<br>A4 sheets of cards out.</h1>
+  <p class="lead">Paste a CSV, drop the photos, print. True ID-1 card size (85.6 × 54 mm) with cut guides, four themes, optional back side. Nothing uploads.</p>
+</div>
+<div class="cols">
+  <div class="panel noprint">
+    <label>Institution name</label><input id="inst" value="Sunrise Public School">
+    <div class="grid2">
+      <div><label>Sub-line</label><input id="tag" value="Session 2026-27"></div>
+      <div><label>Theme</label><select id="theme"><option value="0">Amber</option><option value="1">Deep blue</option><option value="2">Forest</option><option value="3">Maroon</option></select></div>
+    </div>
+    <div class="check"><input type="checkbox" id="back" checked><span>Include back side (separate sheets)</span></div>
+    <label>Rows (CSV)</label>
+    <textarea id="csv" spellcheck="false" placeholder="name,class,roll,dob,phone&#10;Aarav Sharma,8-A,01,12-04-2012,98765 43210"></textarea>
+    <div class="drop" id="dropCsv">…or click to load a .csv file</div>
+    <input type="file" id="fileCsv" accept=".csv,text/csv" hidden>
+    <label>Photos (matched by roll number or name in the file name)</label>
+    <div class="drop" id="dropPho">…or click to choose photo files (jpg/png)</div>
+    <input type="file" id="filePho" accept="image/*" multiple hidden>
+    <button class="btn" id="build">Build sheets</button>
+    <div class="grid2">
+      <button class="btn ghost" id="print">Print</button>
+      <button class="btn ghost" id="png">Download PNG · 300 dpi</button>
+    </div>
+    <p class="meta" id="meta" style="margin-top:10px"></p>
+  </div>
+  <div class="sheets noprint" id="sheets"></div>
+</div>
+<div id="printzone"></div>
+<footer class="noprint">
+  <span>© 2026 <a href="https://profitai.in" target="_blank" rel="noopener">profitai.in</a></span>
+  <span>print tip: set scale to 100% for true card size</span>
+</footer>
+</div>
+<div class="toast" id="toast">Saved</div>
+<script>
+var $=function(i){return document.getElementById(i)};
+var L='atom_id_settings';
+var THEMES=[['#e6b450','#161206','#0d0f12','#ece9e2'],['#1e3a5f','#e8eef5','#0d1522','#e8eef5'],['#2e5339','#eaf2ec','#0e1710','#eaf2ec'],['#5c2a2a','#f5eaea','#170d0d','#f5eaea']];
+var rows=[],photos={},sample=true;
+var SAMPLE='name,class,roll,dob,phone\nAarav Sharma,8-A,01,12-04-2012,98765 43210\nDiya Patel,8-A,02,03-11-2012,98765 11223\nKabir Singh,8-B,03,21-06-2012,98111 22334\nMeera Nair,8-B,04,05-09-2012,98222 33445\nRohan Gupta,9-A,05,17-01-2011,97111 44556\nSara Khan,9-A,06,29-02-2011,97222 55667';
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1600)}
+function parseCsv(txt){
+  var lines=txt.trim().split(/\r?\n/).filter(Boolean);if(lines.length<2)return [];
+  var head=lines[0].toLowerCase().split(',').map(function(h){return h.trim()});
+  function ix(){for(var i=0;i<arguments.length;i++){var j=head.findIndex(function(h){return h.indexOf(arguments[i])>-1});if(j>-1)return j}return -1}
+  var c={name:ix('name','student'),cls:ix('class','grade','sec'),roll:ix('roll','id','no'),dob:ix('dob','birth','date'),phone:ix('phone','mobile','contact')};
+  var out=[];
+  lines.slice(1).forEach(function(l){var p=l.split(',').map(function(x){return x.trim()});
+    var r={name:p[c.name>-1?c.name:0]||'',cls:c.cls>-1?(p[c.cls]||''):'',roll:c.roll>-1?(p[c.roll]||''):'',dob:c.dob>-1?(p[c.dob]||''):'',phone:c.phone>-1?(p[c.phone]||''):''};
+    if(r.name)out.push(r)});
+  return out;
+}
+function stem(n){return String(n||'').replace(/\.[^.]+$/,'').toLowerCase().replace(/[\s_-]+/g,'')}
+function init(){
+  try{var sv=JSON.parse(localStorage.getItem(L)||'null');if(sv){$('inst').value=sv.inst||$('inst').value;$('tag').value=sv.tag||'';$('theme').value=sv.theme||'0';$('back').checked=sv.back!==false}}catch(e){}
+  $('csv').value=SAMPLE;
+  document.fonts.ready.then(function(){build()});
+}
+function save(){try{localStorage.setItem(L,JSON.stringify({inst:$('inst').value,tag:$('tag').value,theme:$('theme').value,back:$('back').checked}))}catch(e){}}
+function build(){
+  rows=parseCsv($('csv').value);sample=($('csv').value.trim()===SAMPLE);
+  if(!rows.length){$('meta').textContent='Add at least one data row (a header line plus names).';$('sheets').innerHTML='';return}
+  save();renderSheets();
+  $('meta').textContent=rows.length+' card'+(rows.length>1?'s':'')+' · '+Math.ceil(rows.length/10)+' sheet'+(rows.length>10?'s':'')+' · '+(Object.keys(photos).length?Object.keys(photos).length+' photos matched':'no photos yet (initials used)')+(sample?' · seeded sample':'');
+}
+function renderSheets(){
+  var host=$('sheets');host.innerHTML='';
+  var pages=Math.ceil(rows.length/10);
+  for(var p=0;p<pages;p++){
+    var c=document.createElement('canvas');c.width=2480;c.height=3508;c.className='sheet';
+    drawSheet(c.getContext('2d'),rows.slice(p*10,p*10+10),p);host.appendChild(c);
+  }
+}
+function round(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function fit(ctx,img,x,y,w,h){
+  var iw=img.width,ih=img.height,s=Math.max(w/iw,h/ih),dw=iw*s,dh=ih*s;
+  ctx.save();round(ctx,x,y,w,h,6);ctx.clip();ctx.drawImage(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh);ctx.restore();
+}
+function geo(){var S=11.811,cardW=Math.round(85.6*S),cardH=Math.round(54*S),gapX=Math.round(6*S),gapY=Math.round(2.6*S);var mX=Math.round((2480-2*cardW-gapX)/2);return{S:S,cardW:cardW,cardH:cardH,gapX:gapX,gapY:gapY,mX:mX,top:60,startY:195}}
+function drawSheet(ctx,list,page){
+  var t=THEMES[+$('theme').value||0],inst=$('inst').value||'Institution',tag=$('tag').value,g=geo();
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,2480,3508);
+  ctx.fillStyle=t[0];ctx.font='600 64px "Space Grotesk"';ctx.textAlign='center';ctx.fillText(inst,1240,g.top+58);
+  if(tag){ctx.fillStyle='#777';ctx.font='400 34px "Space Grotesk"';ctx.fillText(tag,1240,g.top+106)}
+  ctx.textAlign='left';
+  list.forEach(function(r,i){var col=i%2,row=Math.floor(i/2);drawCard(ctx,r,g.mX+col*(g.cardW+g.gapX),g.startY+row*(g.cardH+g.gapY),g.cardW,g.cardH,t)});
+  if(sample){ctx.save();ctx.globalAlpha=.06;ctx.fillStyle='#000';ctx.font='700 220px "Space Grotesk"';ctx.textAlign='center';ctx.fillText('SAMPLE',1240,1900);ctx.restore();ctx.textAlign='left'}
+  ctx.strokeStyle='#bbb';ctx.setLineDash([10,8]);ctx.lineWidth=2;
+  list.forEach(function(r,i){var col=i%2,row=Math.floor(i/2);ctx.strokeRect(g.mX+col*(g.cardW+g.gapX),g.startY+row*(g.cardH+g.gapY),g.cardW,g.cardH)});
+  ctx.setLineDash([]);ctx.fillStyle='#999';ctx.font='400 30px "JetBrains Mono"';ctx.textAlign='center';ctx.fillText('ATom ID · cut along dashed lines · sheet '+(page+1),1240,3470);ctx.textAlign='left';
+}
+function drawCard(ctx,r,x,y,w,h,t){
+  ctx.save();round(ctx,x,y,w,h,18);ctx.clip();
+  ctx.fillStyle=t[2];ctx.fillRect(x,y,w,h);
+  ctx.fillStyle=t[0];ctx.fillRect(x,y,w,Math.round(h*.17));
+  ctx.fillStyle=t[3];ctx.font='600 34px "Space Grotesk"';ctx.fillText(($('inst').value||'').toUpperCase().slice(0,34),x+24,y+50);
+  var px=x+28,py=y+Math.round(h*.17)+28,pw=210,ph=260;
+  var img=photos[stem(r.roll)]||photos[stem(r.name)];
+  if(img)fit(ctx,img,px,py,pw,ph);
+  else{var gr=ctx.createLinearGradient(px,py,px+pw,py+ph);gr.addColorStop(0,'#e6b450');gr.addColorStop(1,'#7a5a1e');ctx.fillStyle=gr;round(ctx,px,py,pw,ph,6);ctx.fill();ctx.fillStyle='#161206';ctx.font='700 74px "Space Grotesk"';ctx.textAlign='center';var ini=(r.name||'?').split(/\s+/).map(function(p){return p[0]||''}).join('').slice(0,2).toUpperCase();ctx.fillText(ini,px+pw/2,py+ph/2+26);ctx.textAlign='left'}
+  ctx.strokeStyle=t[0];ctx.lineWidth=3;round(ctx,px,py,pw,ph,6);ctx.stroke();
+  var tx=px+pw+40,ty=py+46;
+  ctx.fillStyle=t[3];ctx.font='700 46px "Space Grotesk"';var nm=r.name||'';ctx.fillText(nm.length>18?nm.slice(0,17)+'…':nm,tx,ty);
+  ctx.font='400 30px "Space Grotesk"';ctx.fillStyle='#9aa3ad';
+  var lines=[];if(r.cls)lines.push('Class '+r.cls);if(r.roll)lines.push('Roll '+r.roll);if(r.dob)lines.push('DOB '+r.dob);if(r.phone)lines.push(r.phone);
+  lines.slice(0,4).forEach(function(l,i){ctx.fillText(l,tx,ty+52+i*46)});
+  ctx.fillStyle=t[0];ctx.fillRect(x,y+h-30,w,30);
+  ctx.fillStyle='#161206';ctx.font='500 20px "JetBrains Mono"';ctx.fillText('ID '+(r.roll||'—')+'  ·  ATom ID',x+24,y+h-8);
+  ctx.restore();
+}
+function drawBack(ctx,list,page){
+  var t=THEMES[+$('theme').value||0],inst=$('inst').value||'Institution',g=geo();
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,2480,3508);
+  ctx.fillStyle='#999';ctx.font='400 34px "Space Grotesk"';ctx.textAlign='center';ctx.fillText(inst+' — back side',1240,g.top+58);ctx.textAlign='left';
+  list.forEach(function(r,i){var col=i%2,row=Math.floor(i/2),x=g.mX+col*(g.cardW+g.gapX),y=g.startY+row*(g.cardH+g.gapY);
+    ctx.save();round(ctx,x,y,g.cardW,g.cardH,18);ctx.clip();ctx.fillStyle=t[2];ctx.fillRect(x,y,g.cardW,g.cardH);
+    ctx.fillStyle=t[0];ctx.fillRect(x,y,g.cardW,Math.round(g.cardH*.17));ctx.fillStyle=t[3];ctx.font='600 30px "Space Grotesk"';ctx.fillText(('IF FOUND, RETURN TO '+inst).toUpperCase().slice(0,42),x+24,y+48);
+    ctx.fillStyle='#9aa3ad';ctx.font='400 28px "Space Grotesk"';
+    ['This card is the property of '+inst+'.','If found, please return to the address on','the front, or call the office number.','','Name: '+(r.name||'')+'    Roll: '+(r.roll||''),'Office: ______________________'].forEach(function(l,j){ctx.fillText(l,x+40,y+150+j*56)});
+    ctx.strokeStyle=t[0];ctx.strokeRect(x+40,y+g.cardH-160,g.cardW-80,70);ctx.fillStyle='#889';ctx.font='400 22px "JetBrains Mono"';ctx.fillText('authorised signatory',x+40,y+g.cardH-70);ctx.restore();
+  });
+  ctx.setLineDash([10,8]);ctx.strokeStyle='#bbb';ctx.lineWidth=2;
+  list.forEach(function(r,i){var col=i%2,row=Math.floor(i/2);ctx.strokeRect(g.mX+col*(g.cardW+g.gapX),g.startY+row*(g.cardH+g.gapY),g.cardW,g.cardH)});ctx.setLineDash([]);
+}
+$('build').addEventListener('click',build);
+$('print').addEventListener('click',function(){
+  var pz=$('printzone');if(!pz.children.length){toast('Build the sheets first');return}
+  pz.innerHTML='';
+  var pages=Math.ceil(rows.length/10);
+  for(var p=0;p<pages;p++){
+    var c=document.createElement('canvas');c.width=2480;c.height=3508;drawSheet(c.getContext('2d'),rows.slice(p*10,p*10+10),p);pz.appendChild(c);
+    if($('back').checked){var b=document.createElement('canvas');b.width=2480;b.height=3508;drawBack(b.getContext('2d'),rows.slice(p*10,p*10+10),p);pz.appendChild(b)}
+  }
+  setTimeout(function(){window.print()},80);
+});
+$('png').addEventListener('click',function(){
+  var cs=$('sheets').querySelectorAll('canvas');if(!cs.length){toast('Build the sheets first');return}
+  var base=$('inst').value.replace(/[^\w]+/g,'-').toLowerCase()||'id';
+  cs.forEach(function(c,i){var a=document.createElement('a');a.download=base+'-sheet-'+(i+1)+'.png';a.href=c.toDataURL('image/png');a.click()});
+  toast('PNG'+(cs.length>1?'s':'')+' downloaded (300 dpi)');
+});
+$('dropCsv').addEventListener('click',function(){$('fileCsv').click()});
+$('fileCsv').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){$('csv').value=rd.result;build()};rd.readAsText(f)});
+$('dropPho').addEventListener('click',function(){$('filePho').click()});
+$('filePho').addEventListener('change',function(e){
+  Array.prototype.forEach.call(e.target.files,function(f){
+    var img=new Image();img.onload=function(){photos[stem(f.name)]=img;build()};img.src=URL.createObjectURL(f)});
+});
+init();
+</script>
+</body>
+</html>
