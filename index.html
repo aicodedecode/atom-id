@@ -97,7 +97,7 @@ function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');setTime
 function parseCsv(txt){
   var lines=txt.trim().split(/\r?\n/).filter(Boolean);if(lines.length<2)return [];
   var head=lines[0].toLowerCase().split(',').map(function(h){return h.trim()});
-  function ix(){for(var i=0;i<arguments.length;i++){var j=head.findIndex(function(h){return h.indexOf(arguments[i])>-1});if(j>-1)return j}return -1}
+  function ix(){for(var i=0;i<arguments.length;i++){var term=arguments[i],j=head.findIndex(function(h){return h.indexOf(term)>-1});if(j>-1)return j}return -1}
   var c={name:ix('name','student'),cls:ix('class','grade','sec'),roll:ix('roll','id','no'),dob:ix('dob','birth','date'),phone:ix('phone','mobile','contact')};
   var out=[];
   lines.slice(1).forEach(function(l){var p=l.split(',').map(function(x){return x.trim()});
